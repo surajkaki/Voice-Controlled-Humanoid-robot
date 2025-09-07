@@ -1,0 +1,94 @@
+#include <LiquidCrystal_I2C.h>
+int motorPin1 = 2; // Pin 9 for Motor 1
+int motorPin2 = 3; // Pin 10 for Motor 1
+
+// Motor B
+int motorPin3 = 4; // Pin 5 for Motor 2
+int motorPin4 = 5; // Pin 6 for Motor 2
+LiquidCrystal_I2C lcd_1(32, 16, 2);
+
+void setup() {
+  lcd_1.init();
+  // Set motor pins as outputs
+  pinMode(motorPin1, OUTPUT);
+  pinMode(motorPin2, OUTPUT);
+  pinMode(motorPin3, OUTPUT);
+  pinMode(motorPin4, OUTPUT);
+  lcd_1.setCursor(0, 0);
+  lcd_1.backlight();
+  // Initialize Serial communication
+  Serial.begin(9600);
+}
+
+void loop() {
+  if (Serial.available() > 0) {
+    char command = Serial.read();
+    
+    switch(command) {
+      case 'F': // Move both motors forward
+        digitalWrite(motorPin1, HIGH);
+        digitalWrite(motorPin2, LOW);
+        digitalWrite(motorPin3, HIGH);
+        digitalWrite(motorPin4, LOW);
+      	Serial.println("Forward command");
+      	lcd_1.setCursor(0, 0);
+      	lcd_1.clear();
+      	lcd_1.print("MOVING FORWARD");
+        break;
+      case 'B': // Move both motors backward
+        digitalWrite(motorPin1, LOW);
+        digitalWrite(motorPin2, HIGH);
+        digitalWrite(motorPin3, LOW);
+        digitalWrite(motorPin4, HIGH);
+      	Serial.println("Backward command");
+      	lcd_1.setCursor(0, 0);
+      	lcd_1.clear();
+      	lcd_1.print("MOVING BACKWARD");
+        break;
+      case 'L':
+  
+  
+        digitalWrite(motorPin1,LOW);
+        digitalWrite(motorPin2, LOW);
+        digitalWrite(motorPin3,HIGH);
+        digitalWrite(motorPin4, LOW);
+  		Serial.println("left side command");
+      	lcd_1.setCursor(0, 0);
+      	lcd_1.clear();
+      	lcd_1.print("MOVING LEFTSIDE");
+      	break;
+  
+   // Right turn 
+  	 case 'R':
+        digitalWrite(motorPin1,HIGH);
+        digitalWrite(motorPin2, LOW);
+        digitalWrite(motorPin3,LOW);
+        digitalWrite(motorPin4, LOW);
+		Serial.println("right side command");
+      	lcd_1.setCursor(0, 0);
+      	lcd_1.clear();
+      	lcd_1.print("MOVING RIGHTSIDE");
+      	break;
+      case 'S': // Stop both motors
+        digitalWrite(motorPin1, LOW);
+        digitalWrite(motorPin2, LOW);
+        digitalWrite(motorPin3, LOW);
+        digitalWrite(motorPin4, LOW);
+      	Serial.println("Stop command");
+      	lcd_1.clear();
+      	lcd_1.setCursor(0, 0);
+      	lcd_1.print("STOP");
+        break;
+      default:
+        // Invalid command
+      	digitalWrite(motorPin1, LOW);
+        digitalWrite(motorPin2, LOW);
+        digitalWrite(motorPin3, LOW);
+        digitalWrite(motorPin4, LOW);
+        Serial.println("Invalid command");
+      	lcd_1.setCursor(0, 0);
+      	lcd_1.clear();
+      	lcd_1.print("INVALID COMMAND");
+    }
+  }
+}
